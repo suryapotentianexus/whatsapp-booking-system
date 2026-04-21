@@ -1,7 +1,8 @@
 export enum ServiceType {
-  PLUMBING = 'Plumbing',
-  ELECTRICAL = 'Electrical',
-  INSPECTION = 'General Inspection'
+  OIL_CHANGE = 'OIL_CHANGE',
+  TYRE_REPLACEMENT = 'TYRE_REPLACEMENT',
+  GENERAL_INSPECTION = 'GENERAL_INSPECTION',
+  BRAKE_CHECK = 'BRAKE_CHECK'
 }
 
 export enum ConversationStep {

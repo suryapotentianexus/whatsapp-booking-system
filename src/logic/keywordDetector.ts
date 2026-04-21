@@ -4,14 +4,17 @@ export class KeywordDetector {
     static detectService(text: string): ServiceType | null {
         const lower = text.toLowerCase();
         // Use word boundaries for numbers to avoid matching "1" in "25/01"
-        if (lower.includes('plumbing') || lower.includes('leak') || lower.includes('pipe') || lower.includes('sink') || /\b1\b/.test(lower)) {
-            return ServiceType.PLUMBING;
+        if (lower.includes('oil') || lower.includes('oil change') || /\b1\b/.test(lower)) {
+            return ServiceType.OIL_CHANGE;
         }
-        if (lower.includes('electric') || lower.includes('wiring') || lower.includes('light') || /\b2\b/.test(lower)) {
-            return ServiceType.ELECTRICAL;
+        if (lower.includes('tyre') || lower.includes('tire') || lower.includes('wheel') || lower.includes('tyre replacement') || /\b2\b/.test(lower)) {
+            return ServiceType.TYRE_REPLACEMENT;
         }
-        if (lower.includes('inspection') || lower.includes('check') || lower.includes('general') || /\b3\b/.test(lower)) {
-            return ServiceType.INSPECTION;
+        if (lower.includes('inspection') || lower.includes('check') || /\b3\b/.test(lower)) {
+            return ServiceType.GENERAL_INSPECTION;
+        }
+        if (lower.includes('brake') || lower.includes('brakes') || /\b4\b/.test(lower)) {
+            return ServiceType.BRAKE_CHECK;
         }
         return null;
     }

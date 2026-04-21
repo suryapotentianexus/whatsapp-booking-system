@@ -1,6 +1,7 @@
 import { Booking, BookingStatus } from '../types';
 import * as fs from 'fs';
 import * as path from 'path';
+import { normalizeServiceType } from '../config/services';
 
 export class BookingService {
     private static bookings: Booking[] = BookingService.loadBookings();
@@ -79,7 +80,11 @@ export class BookingService {
                 return [];
             }
             const data = fs.readFileSync(filePath, 'utf-8');
-            return JSON.parse(data) as Booking[];
+            const bookings = JSON.parse(data) as Booking[];
+            return bookings.map(booking => ({
+                ...booking,
+                service: normalizeServiceType(booking.service as unknown as string)
+            }));
         } catch (error) {
             console.warn('[Persistence] Failed to load bookings, starting empty:', error);
             return [];
