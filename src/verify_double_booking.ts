@@ -7,7 +7,7 @@ const todayStr = '2026-02-03';
 const existingBookings: Booking[] = [
     {
         id: '1',
-        service: ServiceType.PLUMBING,
+        service: ServiceType.OIL_CHANGE,
         date: todayStr,
         time: '13:00',
         customerPhone: '123',

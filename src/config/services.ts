@@ -21,25 +21,25 @@ export interface GarageService {
 
 export const GARAGE_SERVICES: GarageService[] = [
     {
-        id: ServiceType.PLUMBING,
+        id: ServiceType.OIL_CHANGE,
         displayName: 'Oil Change',
         keywords: ['oil', 'oil change', '1'],
         emoji: '🛢️'
     },
     {
-        id: ServiceType.ELECTRICAL,
+        id: ServiceType.TYRE_REPLACEMENT,
         displayName: 'Tyre Replacement',
         keywords: ['tyre', 'tire', 'wheel', 'tyre replacement', '2'],
         emoji: '🚗'
     },
     {
-        id: ServiceType.INSPECTION,
+        id: ServiceType.GENERAL_INSPECTION,
         displayName: 'General Inspection',
         keywords: ['inspection', 'check', 'general', 'general inspection', '3'],
         emoji: '🔧'
     },
     {
-        id: ServiceType.PLUMBING, // Reusing enum value for 4th service
+        id: ServiceType.BRAKE_CHECK,
         displayName: 'Brake Check',
         keywords: ['brake', 'brakes', 'brake check', '4'],
         emoji: '🛑'
@@ -60,6 +60,27 @@ export function getServiceListDisplay(): string {
  * Get service display name by ServiceType
  */
 export function getServiceDisplayName(serviceType: ServiceType): string {
-    const service = GARAGE_SERVICES.find(s => s.id === serviceType);
-    return service ? service.displayName : serviceType;
+    const normalizedService = normalizeServiceType(serviceType);
+    const service = GARAGE_SERVICES.find(s => s.id === normalizedService);
+    return service ? service.displayName : normalizedService;
+}
+
+/**
+ * Backward compatibility helper:
+ * maps legacy persisted values to canonical service enum values.
+ */
+export function normalizeServiceType(serviceType: string): ServiceType {
+    const normalized = serviceType.trim();
+
+    switch (normalized) {
+        case 'Plumbing':
+            return ServiceType.OIL_CHANGE;
+        case 'Electrical':
+            return ServiceType.TYRE_REPLACEMENT;
+        case 'GeneralInspection':
+        case 'General Inspection':
+            return ServiceType.GENERAL_INSPECTION;
+        default:
+            return normalized as ServiceType;
+    }
 }
