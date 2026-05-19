@@ -12,7 +12,11 @@
     "verify:fixes": "ts-node src/verify_fixes.ts",
     "verify:double-booking": "ts-node src/verify_double_booking.ts",
     "verify": "npm run verify:fixes && npm run verify:double-booking",
+<<<<<<< HEAD
     "test": "node --test --test-concurrency=1 -r ts-node/register tests/**/*.test.ts"
+=======
+    "test": "npm run verify"
+>>>>>>> origin/main
   },
   "keywords": [],
   "author": "",

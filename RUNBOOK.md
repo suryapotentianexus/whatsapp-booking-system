@@ -21,7 +21,10 @@ Create a `.env` file in the repo root with:
 ```bash
 WHATSAPP_API_TOKEN=your_meta_whatsapp_token
 WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id
+<<<<<<< HEAD
 WHATSAPP_VERIFY_TOKEN=your_webhook_verify_token
+=======
+>>>>>>> origin/main
 PORT=3000
 ```
 
