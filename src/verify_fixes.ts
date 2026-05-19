@@ -42,6 +42,6 @@ test('Tomorrow', 'What service do you need', 'Shortcut "Tomorrow" after cancel (
 
 // 3. Test Shortcut in End State
 // Let's provide full shortcut
-test('Plumbing tomorrow at 10am', 'Please confirm', 'Full shortcut from fresh state');
+test('Oil change tomorrow at 10am', 'Please confirm', 'Full shortcut from fresh state');
 
 console.log('\nAll Bug Fixes Verified Successfully');

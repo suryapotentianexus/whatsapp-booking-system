@@ -11,13 +11,30 @@ const PORT = process.env.PORT || 3000;
 // 🔐 ENV VARIABLES (EXACT NAMES)
 const WHATSAPP_TOKEN = process.env.WHATSAPP_API_TOKEN!;
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID!;
+const WEBHOOK_VERIFY_TOKEN = process.env.WHATSAPP_VERIFY_TOKEN!;
 
 // 🚨 Safety check (important)
-if (!WHATSAPP_TOKEN || !PHONE_NUMBER_ID) {
+if (!WHATSAPP_TOKEN || !PHONE_NUMBER_ID || !WEBHOOK_VERIFY_TOKEN) {
     throw new Error('❌ Missing WhatsApp env variables');
 }
 
 app.use(express.json());
+
+/**
+ * Meta webhook verification endpoint
+ * Required for "Verify and save" in Meta dashboard.
+ */
+app.get('/webhook', (req: Request, res: Response) => {
+    const mode = req.query['hub.mode'];
+    const token = req.query['hub.verify_token'];
+    const challenge = req.query['hub.challenge'];
+
+    if (mode === 'subscribe' && token === WEBHOOK_VERIFY_TOKEN) {
+        return res.status(200).send(challenge);
+    }
+
+    return res.sendStatus(403);
+});
 
 /**
  * Sends a text message back to the user via WhatsApp Cloud API

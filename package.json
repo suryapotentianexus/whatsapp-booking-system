@@ -4,7 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev:server": "ts-node src/server.ts",
+    "dev:worker": "ts-node src/reminderWorker.ts",
+    "dev:cli": "ts-node src/cli.ts",
+    "verify:fixes": "ts-node src/verify_fixes.ts",
+    "verify:double-booking": "ts-node src/verify_double_booking.ts",
+    "verify": "npm run verify:fixes && npm run verify:double-booking",
+    "test": "node --test --test-concurrency=1 -r ts-node/register tests/**/*.test.ts"
   },
   "keywords": [],
   "author": "",
